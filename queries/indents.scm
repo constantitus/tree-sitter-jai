@@ -61,6 +61,7 @@
 [
   (comment)
   (block_comment)
+  (shebang_line)
   (string)
   (ERROR)
 ] @indent.auto

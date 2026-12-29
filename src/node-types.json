@@ -3967,6 +3967,11 @@
     "named": false
   },
   {
+    "type": "shebang_line",
+    "named": true,
+    "extra": true
+  },
+  {
     "type": "struct",
     "named": false
   },

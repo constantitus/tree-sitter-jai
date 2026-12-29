@@ -82,12 +82,14 @@ module.exports = grammar({
         $._split_identifier,
         $.heredoc_start,
         $.heredoc_end,
+        $.shebang_line,
         $.error_sentinel,
     ],
 
     extras: $ => [
         $.comment,
         $.block_comment,
+        $.shebang_line,
         /\s/,
         $.note,
     ],

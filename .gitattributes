@@ -1,5 +1,8 @@
 * text=auto eol=lf
 
+# Preserve the literal CRLF bytes tested by this fixture.
+test/corpus/shebang_crlf.txt -text !eol whitespace=cr-at-eol
+
 *.js linguist-detectable=false
 src/*.json linguist-generated
 src/parser.c linguist-generated

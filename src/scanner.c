@@ -8,6 +8,7 @@ typedef enum {
     SPLIT_IDENTIFIER,
     HEREDOC_START,
     HEREDOC_END,
+    SHEBANG_LINE,
     ERROR_SENTINEL,
 } TokenType;
 
@@ -54,11 +55,12 @@ bool tree_sitter_jai_external_scanner_scan(void *payload, TSLexer *lexer, const 
 
     Scanner *scanner = (Scanner *)payload;
 
+    while (is_space(lexer->lookahead))  skip(lexer);
+
     if (valid_symbols[HEREDOC_END] && scanner->heredocs.size > 0) {
         lexer->result_symbol = HEREDOC_END;
 
         String32 *heredoc = array_back(&scanner->heredocs);
-        while (is_space(lexer->lookahead))  skip(lexer);
 
         String32 word = scan_heredoc_word(lexer);
         bool matches = string_eq(&word, heredoc);
@@ -71,10 +73,19 @@ bool tree_sitter_jai_external_scanner_scan(void *payload, TSLexer *lexer, const 
         return true;
     }
 
+    // Jai accepts shebangs on any line, but only in column zero.
+    if (valid_symbols[SHEBANG_LINE] && lexer->lookahead == '#' && lexer->get_column(lexer) == 0) {
+        advance(lexer);
+        if (lexer->lookahead != '!')  return false;
+
+        while (!lexer->eof(lexer) && lexer->lookahead != '\n')  advance(lexer);
+        if (lexer->lookahead == '\n')  advance(lexer);
+        lexer->result_symbol = SHEBANG_LINE;
+        return true;
+    }
+
     if (valid_symbols[HEREDOC_START]) {
         lexer->result_symbol = HEREDOC_START;
-
-        while (is_space(lexer->lookahead))  skip(lexer);
 
         String32 heredoc = scan_heredoc_word(lexer);
         if (heredoc.size == 0) {
@@ -92,8 +103,6 @@ bool tree_sitter_jai_external_scanner_scan(void *payload, TSLexer *lexer, const 
     // continues the identifier with the next character. Plain identifiers are NOT handled here: we
     // return false and the regular lexer matches them (that keeps keyword extraction working).
     if (valid_symbols[SPLIT_IDENTIFIER]) {
-        while (is_space(lexer->lookahead))  skip(lexer);
-
         if (!starts_identifier(lexer->lookahead))  return false;
 
         // The joined text, only kept to check for keywords. Anything longer than the longest

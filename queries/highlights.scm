@@ -247,6 +247,10 @@ keyword: (identifier) @keyword
   (comment)
 ] @comment 
 
+; Shebang
+
+(shebang_line) @preproc
+
 ; Tagged unions
 
 (tagged_union_kind name: (identifier) @keyword)

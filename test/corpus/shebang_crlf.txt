@@ -1,0 +1,16 @@
+================================================================================
+shebang with CRLF line endings
+================================================================================
+
+#!/usr/bin/env jai
+x :: 1;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (shebang_line)
+  (statement
+    (declarations_that_require_a_semicolon
+      (const_declaration
+        (identifier)
+        (integer)))))

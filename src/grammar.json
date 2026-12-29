@@ -7928,6 +7928,10 @@
       "name": "block_comment"
     },
     {
+      "type": "SYMBOL",
+      "name": "shebang_line"
+    },
+    {
       "type": "PATTERN",
       "value": "\\s"
     },
@@ -8039,6 +8043,10 @@
     {
       "type": "SYMBOL",
       "name": "heredoc_end"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "shebang_line"
     },
     {
       "type": "SYMBOL",
