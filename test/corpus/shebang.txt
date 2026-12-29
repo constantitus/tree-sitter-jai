@@ -1,0 +1,112 @@
+================================================================================
+file starting with a shebang
+================================================================================
+
+#!/usr/bin/env jai
+x :: 1;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (shebang_line)
+  (statement
+    (declarations_that_require_a_semicolon
+      (const_declaration
+        (identifier)
+        (integer)))))
+
+================================================================================
+shebang followed by a comment and a statement
+================================================================================
+
+#!/usr/bin/env jai
+/* comment */
+x :: 1;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (shebang_line)
+  (block_comment
+    (block_comment_text))
+  (statement
+    (declarations_that_require_a_semicolon
+      (const_declaration
+        (identifier)
+        (integer)))))
+
+================================================================================
+multiple shebangs at the start of the file
+================================================================================
+
+#!/usr/bin/env jai
+#! another shebang
+x :: 1;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (shebang_line)
+  (shebang_line)
+  (statement
+    (declarations_that_require_a_semicolon
+      (const_declaration
+        (identifier)
+        (integer)))))
+
+================================================================================
+shebang in the middle of the file
+================================================================================
+
+x :: 1;
+#! mid-file shebang
+y :: 2;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (statement
+    (declarations_that_require_a_semicolon
+      (const_declaration
+        (identifier)
+        (integer))))
+  (shebang_line)
+  (statement
+    (declarations_that_require_a_semicolon
+      (const_declaration
+        (identifier)
+        (integer)))))
+
+================================================================================
+shebang at the end of the file without a trailing newline
+================================================================================
+
+x :: 1;
+#! at eof
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (statement
+    (declarations_that_require_a_semicolon
+      (const_declaration
+        (identifier)
+        (integer))))
+  (shebang_line))
+
+================================================================================
+shebang with CRLF line endings
+================================================================================
+
+#!/usr/bin/env jai
+x :: 1;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (shebang_line)
+  (statement
+    (declarations_that_require_a_semicolon
+      (const_declaration
+        (identifier)
+        (integer)))))

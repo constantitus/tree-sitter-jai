@@ -27,6 +27,13 @@
         ]
       }
     },
+    "shebang_line": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "#!.*\\r?\\n?"
+      }
+    },
     "declarations_that_require_a_semicolon": {
       "type": "CHOICE",
       "members": [
@@ -7926,6 +7933,10 @@
     {
       "type": "SYMBOL",
       "name": "block_comment"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "shebang_line"
     },
     {
       "type": "PATTERN",

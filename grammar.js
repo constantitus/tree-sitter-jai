@@ -88,6 +88,7 @@ module.exports = grammar({
     extras: $ => [
         $.comment,
         $.block_comment,
+        $.shebang_line,
         /\s/,
         $.note,
     ],
@@ -103,6 +104,7 @@ module.exports = grammar({
 
     rules: {
         source_file: $ => repeat(seq($.statement, optional(';'))),
+        shebang_line: (_) => token(/#!.*\r?\n?/),
 
         declarations_that_require_a_semicolon: $ => choice(
             $.module_parameters,
